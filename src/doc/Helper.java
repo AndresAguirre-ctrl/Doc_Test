@@ -1,46 +1,66 @@
+package doc;
+
+import java.util.List;
+
 public class Helper {
-    public static int numeroCaracteres(String palabra) {
-        return(palabra.length());
+
+    private Helper() {
     }
 
-    public static int numeroVocales(String palabra) {
-        int numVocales = 0;
-        for (char letra : palabra.toLowerCase().toCharArray()) {
-            if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u')
-                numVocales++;
+    public static int obtenerNumeroCaracteresCadena(String frase) {
+        return frase.length();
+    }
+
+    private static int obtenerNumeroVocalesCadena_1(String frase) {
+        int contadorVocales = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            char caracter = frase.toLowerCase().charAt(i);
+            if (caracter == 'a' || caracter == 'e' || caracter == 'i' || caracter == 'o'
+                    || caracter == 'i' || caracter == 'u' || caracter == 'á' ||
+                    caracter == 'é' || caracter == 'í' || caracter == 'ó' || caracter == 'ú'
+                    || caracter == 'ü')
+                contadorVocales++;
         }
-        return(numVocales);
+        return contadorVocales;
     }
 
-    public static int numeroConsonantes(String palabra) {
-        int numConsonantes = 0;
-        for (char letra : palabra.toLowerCase().toCharArray()) {
-            if (letra != 'e' && letra != 'i' && letra != 'o' && letra != 'u' && letra > 97 && letra < 123)
-                numConsonantes++;
-            else if(letra == 'ñ')
-                numConsonantes++;
+    private static int obtenerNumeroVocalesCadena_2(String frase) {
+        List<Character> vocales = List.of('a', 'e', 'i', 'o', 'u', 'á', 'é',
+                'í', 'ó', 'ú', 'ü');
+        int contadorVocales = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            char caracter = frase.toLowerCase().charAt(i);
+            if (vocales.contains(caracter))
+                contadorVocales++;
         }
-        return(numConsonantes);
+        return contadorVocales;
     }
 
-    public static int numeroPalabras(String palabra) {
-        int palabras = 1;
-        char[] palabrasArray = palabra.trim().toCharArray();
-        for (int i = 0; i < palabrasArray.length; i++) {
-            if (palabrasArray[i] == ' ' && palabrasArray[i + 1] != ' ')
-                palabras++;
+    public static int obtenerNumeroVocalesCadena_3(String frase) {
+        int contadorVocales = 0;
+        for (int i = 0; i < frase.length(); i++) {
+            String caracter = frase.toLowerCase().charAt(i) + "";
+            if (caracter.matches("[aeiouáéíóúü]"))
+                contadorVocales++;
         }
-        return(palabras);
+        return contadorVocales;
+    }
+    public static int obtenerNumeroConsonantesCadena(String frase) {
+        String fraseLimpia = frase.replaceAll("[\\W\\d_]", "");
+        int nVocales = obtenerNumeroVocalesCadena_1(fraseLimpia);
+        return fraseLimpia.length() - nVocales;
+    }
+    public static int obtenerPalabrasCadena(String frase) {
+        return frase.split("\s+").length;
+    }
+    public static boolean contienePalabra(String frase, String palabra) {
+        return frase.toLowerCase().contains(palabra.toLowerCase());
     }
 
-    public static boolean contienePalabra(String palabra, String palabraBuscada) {
-        if (palabraBuscada == "")
-            return(false);
-        return(palabra.toLowerCase().contains(palabraBuscada.toLowerCase()));
-    }
 
-    public static boolean esPrimeraLetraVocal(String palabra) {
-        char primeraLetra = palabra.trim().charAt(0);
-        return(primeraLetra == 'a' || primeraLetra == 'e' || primeraLetra == 'i' || primeraLetra == 'o' || primeraLetra == 'u');
-    }
+
+
 }
+
+
+
