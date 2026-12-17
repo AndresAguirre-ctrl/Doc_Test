@@ -2,7 +2,6 @@ package doc;
 
 import java.util.List;
 
-
 public class Helper {
 
     private Helper() {
